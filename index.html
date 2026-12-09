@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galih Pratama — Arsip Pembaca #28</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Plus Jakarta Sans, Lora, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex flex-column min-vh-100 position-relative overflow-x-hidden">
+
+    <!-- Canvas Latar Belakang Konstelasi Bintang Minimalis -->
+    <canvas id="constellation-canvas" class="position-fixed top-0 start-0 w-100 h-100 pe-none"></canvas>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="position-fixed bottom-0 end-0 p-3 d-flex flex-column gap-2 pe-none" style="z-index: 1080;"></div>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN MULAI (SAMPUL NOVEL UTAMA)                                    -->
+    <!-- ===================================================================== -->
+    <section id="start-screen" class="position-relative z-2 min-vh-100 d-flex align-items-center justify-content-center p-3 p-sm-4">
+        <div class="novel-start-card w-100 shadow-lg position-relative overflow-hidden">
+            <!-- Garis Punggung Buku -->
+            <div class="book-spine-strip"></div>
+            <div class="book-spine-line"></div>
+
+            <!-- Baris Atas Sampul -->
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-4">
+                <span class="scenario-badge d-inline-flex align-items-center gap-2">
+                    <span class="pulse-dot"></span>
+                    SKENARIO ARSIP // #28
+                </span>
+                <button type="button" onclick="toggleTheme()" class="btn btn-sm btn-ghost-custom" title="Ganti Tema">
+                    <i data-lucide="sparkles" class="icon-sm"></i>
+                </button>
+            </div>
+
+            <!-- Isi Tengah Sampul -->
+            <div class="d-flex flex-column align-items-center text-center">
+                <div class="profile-avatar-wrapper mb-4">
+                    <div class="profile-avatar-glow"></div>
+                    <div class="profile-avatar-frame">
+                        <img src="pp.jpeg" alt="Galih Pratama" class="w-100 h-100 object-fit-cover rounded-circle"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="avatar-fallback w-100 h-100 rounded-circle align-items-center justify-content-center font-serif fw-bold fs-3" style="display: none;">
+                            GP
+                        </div>
+                    </div>
+                </div>
+
+                <div class="font-mono text-uppercase tracking-widest accent-text small mb-1">
+                    Sudut Pandang Pembaca
+                </div>
+
+                <h1 id="cover-name" class="font-serif fw-bold display-6 mb-2">
+                    Galih Pratama
+                </h1>
+
+                <p id="cover-subtitle" class="font-mono muted-text small mb-4">
+                    Absen 28 • Jurusan TJKT • SMKN 1 Blitar
+                </p>
+
+                <blockquote id="cover-quote" class="cover-quote font-serif fst-italic small muted-text py-3 px-2 mb-4">
+                    "Setiap baris konfigurasi dan catatan perjalanan adalah bab yang menunggu untuk disingkap oleh pembacanya."
+                </blockquote>
+
+                <button type="button" onclick="enterArchive()" class="btn btn-accent-custom px-4 py-2.5 d-inline-flex align-items-center justify-content-center gap-2 fw-semibold">
+                    <i data-lucide="book-open" class="icon-sm"></i>
+                    <span>Mulai Membaca</span>
+                    <i data-lucide="arrow-right" class="icon-sm"></i>
+                </button>
+            </div>
+
+            <!-- Footer Sampul -->
+            <div class="mt-4 pt-3 border-top border-dashed-custom d-flex align-items-center justify-content-between font-mono muted-text" style="font-size: 0.7rem;">
+                <span>EDISI PORTOFOLIO TJKT</span>
+                <span>4 JILID TERSEDIA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN UTAMA KOLEKSI BUKU (TERSEMBUNYI HINGGA TOMBOL MULAI DIKLIK)    -->
+    <!-- ===================================================================== -->
+    <div id="archive-view" class="d-none flex-column min-vh-100 position-relative z-2">
+
+        <!-- Navbar -->
+        <header class="app-navbar sticky-top">
+            <div class="container py-2.5 d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2 gap-sm-3">
+                    <button type="button" onclick="backToStartScreen()" class="btn btn-sm btn-ghost-custom d-inline-flex align-items-center gap-1" title="Kembali ke Sampul">
+                        <i data-lucide="arrow-left" class="icon-xs accent-text"></i>
+                        <span class="d-none d-sm-inline font-mono small">Sampul</span>
+                    </button>
+
+                    <div class="absen-box font-mono fw-semibold d-flex align-items-center justify-content-center">
+                        28
+                    </div>
+
+                    <div class="d-flex flex-column lh-sm">
+                        <span class="font-mono text-uppercase muted-text" style="font-size: 0.68rem; letter-spacing: 0.08em;">
+                            TJKT // SMKN 1 Blitar
+                        </span>
+                        <span id="nav-name" class="fw-semibold small">Galih Pratama</span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" onclick="openEditModal()" class="btn btn-sm btn-ghost-custom d-inline-flex align-items-center gap-1" title="Ubah data portofolio">
+                        <i data-lucide="pen-line" class="icon-xs accent-text"></i>
+                        <span class="d-none d-sm-inline small">Edit Data</span>
+                    </button>
+
+                    <button type="button" id="theme-toggle" onclick="toggleTheme()" class="btn btn-sm btn-ghost-custom d-inline-flex align-items-center gap-2" aria-label="Ganti Tema">
+                        <i id="theme-icon" data-lucide="sparkles" class="icon-xs accent-text"></i>
+                        <span id="theme-label" class="font-mono" style="font-size: 0.72rem;">Star Stream</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Konten Utama Rak Buku -->
+        <main class="container flex-grow-1 py-5">
+            <!-- Hero Section -->
+            <section class="text-center mx-auto mb-5" style="max-width: 720px;">
+                <div class="scenario-badge d-inline-flex align-items-center gap-2 mb-3">
+                    <span class="pulse-dot"></span>
+                    <span id="hero-badge">ABSEN 28 • JURUSAN TJKT • SMKN 1 BLITAR</span>
+                </div>
+
+                <h2 id="hero-name" class="font-serif fw-bold display-5 mb-3">
+                    Galih Pratama
+                </h2>
+
+                <p id="hero-tagline" class="muted-text mx-auto mb-4" style="max-width: 580px; line-height: 1.7;">
+                    "Setiap cerita memiliki sudut pandang pembacanya sendiri. Pilih dan buka salah satu jilid di bawah untuk menyingkap catatan perjalanan, kompetensi TJKT, dan karya saya."
+                </p>
+
+                <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+                    <button type="button" onclick="openBook(0)" class="btn btn-accent-custom px-4 py-2 d-inline-flex align-items-center gap-2 fw-medium">
+                        <i data-lucide="book-open" class="icon-sm"></i>
+                        <span>Buka Jilid Pertama</span>
+                    </button>
+                    <span class="font-mono small muted-text">[ 4 Jilid Tersedia ]</span>
+                </div>
+            </section>
+
+            <!-- Rak Koleksi 4 Buku (Grid Bootstrap) -->
+            <section aria-label="Koleksi Jilid Portofolio">
+                <div class="d-flex align-items-center justify-content-between pb-3 mb-4 border-bottom-custom">
+                    <div class="d-flex align-items-center gap-2">
+                        <i data-lucide="library" class="icon-sm accent-text"></i>
+                        <h3 class="font-mono text-uppercase muted-text mb-0" style="font-size: 0.75rem; letter-spacing: 0.1em;">
+                            Rak Arsip // Klik Jilid Untuk Membaca Detail
+                        </h3>
+                    </div>
+                    <span class="font-mono muted-text d-none d-sm-inline" style="font-size: 0.72rem;">
+                        Status: Terkunci Hingga Dibuka
+                    </span>
+                </div>
+
+                <div id="bookshelf-grid" class="row g-4">
+                    <!-- Dirender dinamis oleh script.js -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer py-4 mt-auto">
+            <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 font-mono small muted-text">
+                <span>© <span id="footer-year">2026</span> <span id="footer-name">Galih Pratama</span> — Absen 28 • TJKT SMKN 1 Blitar</span>
+                <span style="font-size: 0.72rem;">Sudut Pandang Pembaca // Edisi Portofolio</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL BUKU TERBUKA (2 HALAMAN KIRI & KANAN)                           -->
+    <!-- ===================================================================== -->
+    <div id="book-modal" class="custom-modal-backdrop d-none align-items-center justify-content-center p-2 p-sm-4" role="dialog" aria-modal="true">
+        <div class="book-reader-dialog w-100 d-flex flex-column overflow-hidden shadow-lg">
+            <!-- Header Buku Terbuka -->
+            <div class="book-reader-header px-3 px-sm-4 py-3 d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2 gap-sm-3 overflow-hidden">
+                    <span id="modal-vol-tag" class="vol-pill font-mono">JILID I</span>
+                    <span id="modal-header-title" class="font-serif fw-semibold text-truncate">
+                        Prolog — Profil & Identitas
+                    </span>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 flex-shrink-0">
+                    <span id="modal-page-indicator" class="font-mono small muted-text d-none d-sm-inline">
+                        Hal. 01 — 02 / 08
+                    </span>
+                    <button type="button" onclick="closeBook()" class="btn btn-sm btn-ghost-custom p-1" aria-label="Tutup Buku">
+                        <i data-lucide="x" class="icon-md"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Isi Buku 2 Halaman (Bootstrap Grid) -->
+            <div class="position-relative flex-grow-1 overflow-y-auto">
+                <div class="book-spine-shadow d-none d-md-block"></div>
+                <div id="book-spread-content" class="row g-0 h-100">
+                    <!-- Konten Kiri & Kanan dirender oleh script.js -->
+                </div>
+            </div>
+
+            <!-- Footer Navigasi Antar Jilid -->
+            <div class="book-reader-footer px-3 px-sm-4 py-3 d-flex align-items-center justify-content-between">
+                <button type="button" id="btn-prev-vol" onclick="navigateBook(-1)" class="btn btn-sm btn-ghost-custom d-inline-flex align-items-center gap-1 px-3 py-2">
+                    <i data-lucide="chevron-left" class="icon-sm"></i>
+                    <span>Sebelumnya</span>
+                </button>
+
+                <div id="modal-dots" class="d-flex align-items-center gap-2">
+                    <!-- Titik navigasi dirender oleh script.js -->
+                </div>
+
+                <button type="button" id="btn-next-vol" onclick="navigateBook(1)" class="btn btn-sm btn-accent-custom d-inline-flex align-items-center gap-1 px-3 py-2 fw-medium">
+                    <span>Berikutnya</span>
+                    <i data-lucide="chevron-right" class="icon-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL SUNTING DATA PORTOFOLIO (LOCALSTORAGE)                          -->
+    <!-- ===================================================================== -->
+    <div id="edit-modal" class="custom-modal-backdrop d-none align-items-center justify-content-center p-3" role="dialog" aria-modal="true">
+        <div class="edit-dialog w-100 d-flex flex-column overflow-hidden shadow-lg">
+            <div class="px-4 py-3 border-bottom-custom d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                    <i data-lucide="sliders-horizontal" class="icon-sm accent-text"></i>
+                    <h3 class="font-serif fw-semibold fs-6 mb-0">Sunting Arsip Portofolio</h3>
+                </div>
+                <button type="button" onclick="closeEditModal()" class="btn btn-sm btn-ghost-custom p-1">
+                    <i data-lucide="x" class="icon-md"></i>
+                </button>
+            </div>
+
+            <form id="edit-form" onsubmit="savePortfolioData(event)" class="p-4 overflow-y-auto">
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6">
+                        <label for="edit-name" class="form-label font-mono small muted-text mb-1">Nama Lengkap</label>
+                        <input type="text" id="edit-name" class="form-control form-control-sm custom-input" required>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <label for="edit-absen" class="form-label font-mono small muted-text mb-1">Badge Identitas</label>
+                        <input type="text" id="edit-absen" class="form-control form-control-sm custom-input" required>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <label for="edit-school" class="form-label font-mono small muted-text mb-1">Sekolah</label>
+                        <input type="text" id="edit-school" class="form-control form-control-sm custom-input" required>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <label for="edit-major" class="form-label font-mono small muted-text mb-1">Jurusan</label>
+                        <input type="text" id="edit-major" class="form-control form-control-sm custom-input" required>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <label for="edit-location" class="form-label font-mono small muted-text mb-1">Domisili</label>
+                        <input type="text" id="edit-location" class="form-control form-control-sm custom-input" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="edit-tagline" class="form-label font-mono small muted-text mb-1">Kutipan Pembuka</label>
+                        <textarea id="edit-tagline" rows="2" class="form-control form-control-sm custom-input" required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label for="edit-bio" class="form-label font-mono small muted-text mb-1">Biografi Singkat (Jilid I)</label>
+                        <textarea id="edit-bio" rows="3" class="form-control form-control-sm custom-input" required></textarea>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <label for="edit-email" class="form-label font-mono small muted-text mb-1">Email Kontak</label>
+                        <input type="email" id="edit-email" class="form-control form-control-sm custom-input" required>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <label for="edit-github" class="form-label font-mono small muted-text mb-1">URL GitHub</label>
+                        <input type="url" id="edit-github" class="form-control form-control-sm custom-input" required>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <label for="edit-instagram" class="form-label font-mono small muted-text mb-1">URL Instagram</label>
+                        <input type="url" id="edit-instagram" class="form-control form-control-sm custom-input" required>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-top-custom d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <button type="button" onclick="resetDefaultData()" class="btn btn-link btn-sm text-danger text-decoration-none font-mono px-0">
+                        Reset ke Data Awal
+                    </button>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" onclick="closeEditModal()" class="btn btn-sm btn-ghost-custom px-3">Batal</button>
+                        <button type="submit" class="btn btn-sm btn-accent-custom px-3 fw-semibold">Simpan Perubahan</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
