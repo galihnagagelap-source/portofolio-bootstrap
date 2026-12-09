@@ -1,9 +1,7 @@
 // =========================================================================
-// 1. DATA DEFAULT PORTOFOLIO GALIH PRATAMA (ABSEN 28 — TJKT SMKN 1 BLITAR)
+// 1. DATA PORTOFOLIO GALIH PRATAMA (ABSEN 28 — TJKT SMKN 1 BLITAR)
 // =========================================================================
-const STORAGE_KEY = 'galih_portfolio_tjkt_v3';
-
-const DEFAULT_DATA = {
+const portfolioData = {
     name: "Galih Pratama",
     absenBadge: "ABSEN 28 • JURUSAN TJKT • SMKN 1 BLITAR",
     absenDetail: "No. Absen 28",
@@ -95,7 +93,6 @@ const DEFAULT_DATA = {
     }
 };
 
-let portfolioData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_DATA);
 let currentBookIndex = 0;
 
 // =========================================================================
@@ -224,7 +221,7 @@ function getBooksConfig() {
             icon: "cpu",
             pages: "Hal. 03 — 04 / 08",
             renderSpread: () => `
-                <!-- Halaman Kiri: Kompetensi Teknis (Tanpa Persentase) -->
+                <!-- Halaman Kiri: Kompetensi Teknis -->
                 <div class="col-12 col-md-6 book-page-left p-4 p-sm-5 d-flex flex-column justify-content-between">
                     <div>
                         <div class="font-mono text-uppercase accent-text mb-2" style="font-size: 0.7rem; letter-spacing: 0.1em;">
@@ -569,60 +566,7 @@ function renderModalDots(total, activeIdx) {
 }
 
 // =========================================================================
-// 6. FITUR SUNTING DATA & LOCALSTORAGE
-// =========================================================================
-function openEditModal() {
-    document.getElementById('edit-name').value = portfolioData.name;
-    document.getElementById('edit-absen').value = portfolioData.absenBadge;
-    document.getElementById('edit-school').value = portfolioData.school;
-    document.getElementById('edit-major').value = portfolioData.major;
-    document.getElementById('edit-location').value = portfolioData.location;
-    document.getElementById('edit-tagline').value = portfolioData.tagline;
-    document.getElementById('edit-bio').value = portfolioData.bio;
-    document.getElementById('edit-email').value = portfolioData.contact.email;
-    document.getElementById('edit-github').value = portfolioData.contact.githubUrl;
-    document.getElementById('edit-instagram').value = portfolioData.contact.instagramUrl;
-
-    const modal = document.getElementById('edit-modal');
-    modal.classList.remove('d-none');
-    modal.classList.add('d-flex');
-}
-
-function closeEditModal() {
-    const modal = document.getElementById('edit-modal');
-    modal.classList.add('d-none');
-    modal.classList.remove('d-flex');
-}
-
-function savePortfolioData(e) {
-    e.preventDefault();
-    portfolioData.name = document.getElementById('edit-name').value.trim();
-    portfolioData.absenBadge = document.getElementById('edit-absen').value.trim();
-    portfolioData.school = document.getElementById('edit-school').value.trim();
-    portfolioData.major = document.getElementById('edit-major').value.trim();
-    portfolioData.location = document.getElementById('edit-location').value.trim();
-    portfolioData.tagline = document.getElementById('edit-tagline').value.trim();
-    portfolioData.bio = document.getElementById('edit-bio').value.trim();
-    portfolioData.contact.email = document.getElementById('edit-email').value.trim();
-    portfolioData.contact.githubUrl = document.getElementById('edit-github').value.trim();
-    portfolioData.contact.instagramUrl = document.getElementById('edit-instagram').value.trim();
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
-    renderBookshelf();
-    closeEditModal();
-    showToast('Arsip portofolio berhasil diperbarui.');
-}
-
-function resetDefaultData() {
-    localStorage.removeItem(STORAGE_KEY);
-    portfolioData = structuredClone(DEFAULT_DATA);
-    renderBookshelf();
-    closeEditModal();
-    showToast('Data dikembalikan ke pengaturan awal.');
-}
-
-// =========================================================================
-// 7. UTILITAS INTERAKTIF (SALIN KONTAK, PESAN, TEMA, TOAST)
+// 6. UTILITAS INTERAKTIF (SALIN KONTAK, PESAN, TEMA, TOAST)
 // =========================================================================
 function copyText(text, label) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -696,7 +640,7 @@ function escapeHTML(str) {
 }
 
 // =========================================================================
-// 8. EFEK KONSTELASI BINTANG MINIMALIS (CANVAS HALUS)
+// 7. EFEK KONSTELASI BINTANG MINIMALIS (CANVAS HALUS)
 // =========================================================================
 function initConstellation() {
     const canvas = document.getElementById('constellation-canvas');
@@ -770,27 +714,20 @@ function initConstellation() {
 }
 
 // =========================================================================
-// 9. EVENT LISTENER & INISIALISASI SAAT HALAMAN DIMUAT
+// 8. EVENT LISTENER & INISIALISASI SAAT HALAMAN DIMUAT
 // =========================================================================
 document.addEventListener('keydown', (e) => {
     const bookModal = document.getElementById('book-modal');
-    const editModal = document.getElementById('edit-modal');
 
     if (!bookModal.classList.contains('d-none')) {
         if (e.key === 'Escape') closeBook();
         if (e.key === 'ArrowLeft') navigateBook(-1);
         if (e.key === 'ArrowRight') navigateBook(1);
-    } else if (!editModal.classList.contains('d-none')) {
-        if (e.key === 'Escape') closeEditModal();
     }
 });
 
 document.getElementById('book-modal').addEventListener('click', (e) => {
     if (e.target.id === 'book-modal') closeBook();
-});
-
-document.getElementById('edit-modal').addEventListener('click', (e) => {
-    if (e.target.id === 'edit-modal') closeEditModal();
 });
 
 window.onload = function () {
