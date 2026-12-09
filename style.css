@@ -1,0 +1,430 @@
+/* =========================================================================
+   VARIABEL TEMA: STAR STREAM (DARK) & KERTAS NOVEL (LIGHT)
+   ========================================================================= */
+:root,
+[data-theme="dark"] {
+    --bg-main: #090C12;
+    --bg-surface: #111622;
+    --bg-card: #151C2C;
+    --bg-subtle: rgba(17, 22, 34, 0.72);
+    --border-color: #1E293B;
+    --accent: #38BDF8;
+    --accent-hover: #7DD3FC;
+    --accent-contrast: #090C12;
+    --accent-soft: rgba(56, 189, 248, 0.12);
+    --accent-border: rgba(56, 189, 248, 0.35);
+    --text-main: #F1F5F9;
+    --text-muted: #94A3B8;
+    --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.18) 47%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.18) 53%, rgba(0,0,0,0) 100%);
+    --card-hover-shadow: 0 18px 36px -12px rgba(56, 189, 248, 0.18), 0 0 0 1px rgba(56, 189, 248, 0.45);
+}
+
+[data-theme="light"] {
+    --bg-main: #FAF8F5;
+    --bg-surface: #F3EFEA;
+    --bg-card: #FFFFFF;
+    --bg-subtle: rgba(243, 239, 234, 0.78);
+    --border-color: #E2DCD3;
+    --accent: #0284C7;
+    --accent-hover: #0369A1;
+    --accent-contrast: #FFFFFF;
+    --accent-soft: rgba(2, 132, 199, 0.1);
+    --accent-border: rgba(2, 132, 199, 0.32);
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --spine-shadow: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.03) 47%, rgba(0,0,0,0.12) 50%, rgba(0,0,0,0.03) 53%, rgba(0,0,0,0) 100%);
+    --card-hover-shadow: 0 18px 36px -12px rgba(2, 132, 199, 0.14), 0 0 0 1px rgba(2, 132, 199, 0.4);
+}
+
+/* =========================================================================
+   TIPOGRAFI & DASAR HALAMAN
+   ========================================================================= */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-serif {
+    font-family: 'Lora', serif;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.accent-text {
+    color: var(--accent) !important;
+}
+
+.muted-text {
+    color: var(--text-muted) !important;
+}
+
+.border-bottom-custom {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.border-top-custom {
+    border-top: 1px solid var(--border-color);
+}
+
+.border-dashed-custom {
+    border-color: var(--border-color) !important;
+    border-style: dashed !important;
+}
+
+.icon-xs { width: 14px; height: 14px; }
+.icon-sm { width: 16px; height: 16px; }
+.icon-md { width: 20px; height: 20px; }
+
+#constellation-canvas {
+    z-index: 0;
+    opacity: 0.85;
+}
+
+/* =========================================================================
+   CUSTOM SCROLLBAR
+   ========================================================================= */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* =========================================================================
+   TOMBOL & BADGE KUSTOM (MENYELARASKAN BOOTSTRAP)
+   ========================================================================= */
+.btn-accent-custom {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+    border: 1px solid var(--accent);
+    border-radius: 0.75rem;
+    transition: all 0.25s ease;
+}
+.btn-accent-custom:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--accent-contrast);
+    transform: translateY(-1px);
+}
+.btn-accent-custom:disabled {
+    opacity: 0.4;
+}
+
+.btn-ghost-custom {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 0.65rem;
+    transition: all 0.25s ease;
+}
+.btn-ghost-custom:hover:not(:disabled) {
+    border-color: var(--accent-border);
+    color: var(--accent);
+    background-color: var(--bg-surface);
+}
+.btn-ghost-custom:disabled {
+    opacity: 0.4;
+}
+
+.scenario-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+/* =========================================================================
+   HALAMAN MULAI (SAMPUL NOVEL)
+   ========================================================================= */
+.novel-start-card {
+    max-width: 500px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem 1.5rem 1.5rem 0.6rem;
+    padding: 2rem 2rem 1.75rem 2.75rem;
+    backdrop-filter: blur(14px);
+}
+
+.book-spine-strip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    background-color: var(--accent-soft);
+    border-right: 1px solid var(--accent-border);
+}
+
+.book-spine-line {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--border-color);
+}
+
+.profile-avatar-wrapper {
+    position: relative;
+    width: 118px;
+    height: 118px;
+}
+
+.profile-avatar-glow {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-border), transparent 70%);
+    filter: blur(6px);
+}
+
+.profile-avatar-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    border-radius: 50%;
+    background-color: var(--bg-main);
+    border: 2px solid var(--accent);
+}
+
+.avatar-fallback {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+}
+
+.cover-quote {
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    max-width: 390px;
+}
+
+/* =========================================================================
+   NAVBAR & RAK BUKU
+   ========================================================================= */
+.app-navbar {
+    background-color: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+}
+
+.absen-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 0.5rem;
+    border: 1px solid var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+}
+
+.book-cover {
+    position: relative;
+    width: 100%;
+    min-height: 255px;
+    text-align: left;
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 0.45rem 1rem 1rem 0.45rem;
+    padding: 1.35rem 1.35rem 1.35rem 1.65rem;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.book-cover::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--text-main);
+    opacity: 0.14;
+}
+
+.book-cover:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-border);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.book-cover:hover .book-title {
+    color: var(--accent);
+}
+
+.vol-pill {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.35rem;
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+}
+
+.app-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+/* =========================================================================
+   MODAL BUKU TERBUKA & MODAL EDIT
+   ========================================================================= */
+.custom-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    background-color: rgba(4, 7, 13, 0.78);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.25s ease-out forwards;
+}
+
+.book-reader-dialog {
+    max-width: 980px;
+    max-height: 90vh;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    animation: bookOpen 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.edit-dialog {
+    max-width: 680px;
+    max-height: 88vh;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    animation: bookOpen 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.book-reader-header,
+.book-reader-footer {
+    background-color: var(--bg-surface);
+}
+
+.book-reader-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.book-reader-footer {
+    border-top: 1px solid var(--border-color);
+}
+
+.book-page-left {
+    background-color: var(--bg-card);
+}
+
+.book-page-right {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+}
+
+@media (min-width: 768px) {
+    .book-page-right {
+        border-top: none;
+        border-left: 1px solid var(--border-color);
+    }
+    .book-spine-shadow {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 44px;
+        background: var(--spine-shadow);
+        pointer-events: none;
+        z-index: 5;
+    }
+}
+
+.info-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+}
+
+.info-box-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+}
+
+.philosophy-box {
+    border-left: 3px solid var(--accent);
+    background-color: var(--accent-soft);
+    border-radius: 0 0.75rem 0.75rem 0;
+}
+
+.custom-input {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+.custom-input:focus {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem var(--accent-soft);
+}
+
+.vol-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    border: none;
+    background-color: var(--text-muted);
+    opacity: 0.35;
+    transition: all 0.25s ease;
+    padding: 0;
+}
+.vol-dot.active {
+    width: 22px;
+    background-color: var(--accent);
+    opacity: 1;
+}
+
+.toast-item {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--accent-border);
+    border-radius: 0.75rem;
+    animation: bookOpen 0.25s ease-out forwards;
+}
+
+@keyframes bookOpen {
+    0% { opacity: 0; transform: scale(0.96) translateY(10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
