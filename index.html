@@ -118,11 +118,6 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" onclick="openEditModal()" class="btn btn-sm btn-ghost-custom d-inline-flex align-items-center gap-1" title="Ubah data portofolio">
-                        <i data-lucide="pen-line" class="icon-xs accent-text"></i>
-                        <span class="d-none d-sm-inline small">Edit Data</span>
-                    </button>
-
                     <button type="button" id="theme-toggle" onclick="toggleTheme()" class="btn btn-sm btn-ghost-custom d-inline-flex align-items-center gap-2" aria-label="Ganti Tema">
                         <i id="theme-icon" data-lucide="sparkles" class="icon-xs accent-text"></i>
                         <span id="theme-label" class="font-mono" style="font-size: 0.72rem;">Star Stream</span>
@@ -234,78 +229,6 @@
                     <i data-lucide="chevron-right" class="icon-sm"></i>
                 </button>
             </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL SUNTING DATA PORTOFOLIO (LOCALSTORAGE)                          -->
-    <!-- ===================================================================== -->
-    <div id="edit-modal" class="custom-modal-backdrop d-none align-items-center justify-content-center p-3" role="dialog" aria-modal="true">
-        <div class="edit-dialog w-100 d-flex flex-column overflow-hidden shadow-lg">
-            <div class="px-4 py-3 border-bottom-custom d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center gap-2">
-                    <i data-lucide="sliders-horizontal" class="icon-sm accent-text"></i>
-                    <h3 class="font-serif fw-semibold fs-6 mb-0">Sunting Arsip Portofolio</h3>
-                </div>
-                <button type="button" onclick="closeEditModal()" class="btn btn-sm btn-ghost-custom p-1">
-                    <i data-lucide="x" class="icon-md"></i>
-                </button>
-            </div>
-
-            <form id="edit-form" onsubmit="savePortfolioData(event)" class="p-4 overflow-y-auto">
-                <div class="row g-3">
-                    <div class="col-12 col-sm-6">
-                        <label for="edit-name" class="form-label font-mono small muted-text mb-1">Nama Lengkap</label>
-                        <input type="text" id="edit-name" class="form-control form-control-sm custom-input" required>
-                    </div>
-                    <div class="col-12 col-sm-6">
-                        <label for="edit-absen" class="form-label font-mono small muted-text mb-1">Badge Identitas</label>
-                        <input type="text" id="edit-absen" class="form-control form-control-sm custom-input" required>
-                    </div>
-                    <div class="col-12 col-sm-4">
-                        <label for="edit-school" class="form-label font-mono small muted-text mb-1">Sekolah</label>
-                        <input type="text" id="edit-school" class="form-control form-control-sm custom-input" required>
-                    </div>
-                    <div class="col-12 col-sm-4">
-                        <label for="edit-major" class="form-label font-mono small muted-text mb-1">Jurusan</label>
-                        <input type="text" id="edit-major" class="form-control form-control-sm custom-input" required>
-                    </div>
-                    <div class="col-12 col-sm-4">
-                        <label for="edit-location" class="form-label font-mono small muted-text mb-1">Domisili</label>
-                        <input type="text" id="edit-location" class="form-control form-control-sm custom-input" required>
-                    </div>
-                    <div class="col-12">
-                        <label for="edit-tagline" class="form-label font-mono small muted-text mb-1">Kutipan Pembuka</label>
-                        <textarea id="edit-tagline" rows="2" class="form-control form-control-sm custom-input" required></textarea>
-                    </div>
-                    <div class="col-12">
-                        <label for="edit-bio" class="form-label font-mono small muted-text mb-1">Biografi Singkat (Jilid I)</label>
-                        <textarea id="edit-bio" rows="3" class="form-control form-control-sm custom-input" required></textarea>
-                    </div>
-                    <div class="col-12 col-sm-4">
-                        <label for="edit-email" class="form-label font-mono small muted-text mb-1">Email Kontak</label>
-                        <input type="email" id="edit-email" class="form-control form-control-sm custom-input" required>
-                    </div>
-                    <div class="col-12 col-sm-4">
-                        <label for="edit-github" class="form-label font-mono small muted-text mb-1">URL GitHub</label>
-                        <input type="url" id="edit-github" class="form-control form-control-sm custom-input" required>
-                    </div>
-                    <div class="col-12 col-sm-4">
-                        <label for="edit-instagram" class="form-label font-mono small muted-text mb-1">URL Instagram</label>
-                        <input type="url" id="edit-instagram" class="form-control form-control-sm custom-input" required>
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-3 border-top-custom d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <button type="button" onclick="resetDefaultData()" class="btn btn-link btn-sm text-danger text-decoration-none font-mono px-0">
-                        Reset ke Data Awal
-                    </button>
-                    <div class="d-flex align-items-center gap-2">
-                        <button type="button" onclick="closeEditModal()" class="btn btn-sm btn-ghost-custom px-3">Batal</button>
-                        <button type="submit" class="btn btn-sm btn-accent-custom px-3 fw-semibold">Simpan Perubahan</button>
-                    </div>
-                </div>
-            </form>
         </div>
     </div>
 
